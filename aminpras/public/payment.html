@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cart & Payment</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body { font-family:Arial; background:#f5f6fa; }
+header, footer { background:#0a3d62; color:white; text-align:center; padding:15px; }
+
+.container {
+    max-width:400px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+
+button {
+    background:#38ada9;
+    color:white;
+    border:none;
+    padding:10px;
+    width:100%;
+    margin-top:10px;
+}
+</style>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header><h1>Your Cart</h1></header>
+
+<div class="container">
+
+<div id="cartItems"></div>
+<h3 id="total"></h3>
+
+<input type="text" id="name" placeholder="Your Name" required>
+<input type="tel" id="phone" placeholder="Phone Number" required>
+
+<select id="paymentMethod">
+<option>Mobile Money</option>
+<option>Cash on Delivery</option>
+</select>
+
+<button onclick="payNow()">Complete Payment</button>
+<button onclick="orderWhatsApp()">Order via WhatsApp</button>
+
+</div>
+
+<footer><p>&copy; 2026 Amin Pras Enterprise</p></footer>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let total = 0;
+
+let cartHTML = "";
+cart.forEach(item => {
+    cartHTML += `<p>${item.name} - GHS ${item.price}</p>`;
+    total += item.price;
+});
+
+document.getElementById("cartItems").innerHTML = cartHTML;
+document.getElementById("total").innerText = "Total: GHS " + total;
+
+function payNow() {
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+
+    if(!name || !phone){
+        alert("Fill all fields");
+        return;
+    }
+
+    alert("Payment simulated successfully via Mobile Money!");
+    localStorage.removeItem("cart");
+    location.reload();
+}
+
+// WhatsApp integration (replace number)
+function orderWhatsApp() {
+    let message = "Hello, I want to order:\n";
+
+    cart.forEach(item => {
+        message += item.name + " - GHS " + item.price + "\n";
+    });
+
+    message += "Total: GHS " + total;
+
+    let url = "https://wa.me/233XXXXXXXXX?text=" + encodeURIComponent(message);
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>

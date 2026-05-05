@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Products</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body { font-family:Arial; margin:0; background:#f5f6fa; }
+header, footer { background:#0a3d62; color:white; text-align:center; padding:15px; }
+
+nav { display:flex; justify-content:center; background:#3c6382; }
+nav a { color:white; padding:15px; text-decoration:none; }
+
+.container { display:flex; flex-wrap:wrap; justify-content:center; }
+
+.product {
+    background:white;
+    margin:15px;
+    padding:15px;
+    width:250px;
+    border-radius:10px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.2);
+}
+
+button {
+    background:#38ada9;
+    color:white;
+    border:none;
+    padding:10px;
+    cursor:pointer;
+    width:100%;
+}
+</style>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header><h1>Products</h1></header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="products.html">Products</a>
+<a href="payment.html">Cart / Payment</a>
+</nav>
+
+<div class="container">
+
+<div class="product">
+<h3>iPhone / Samsung</h3>
+<p>GHS 2500</p>
+<button onclick="addToCart('Smartphone',2500)">Add to Cart</button>
+</div>
+
+<div class="product">
+<h3>Laptop (HP/Dell)</h3>
+<p>GHS 4000</p>
+<button onclick="addToCart('Laptop',4000)">Add to Cart</button>
+</div>
+
+<div class="product">
+<h3>Smart TV</h3>
+<p>GHS 3200</p>
+<button onclick="addToCart('TV',3200)">Add to Cart</button>
+</div>
+
+</div>
+
+<footer><p>&copy; 2026 Amin Pras Enterprise</p></footer>
+
+<script>
+function addToCart(name, price) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.push({name, price});
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert(name + " added to cart");
+}
+</script>
+
+</body>
+</html>
